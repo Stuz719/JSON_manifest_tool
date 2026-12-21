@@ -1,0 +1,580 @@
+User: Amend the code to use a different presentation method, rather than curses, so that it is possible to present a thumbnail of an image, video or document (text or pdf) - the code should only scan iterate through files of this type in the target folder
+
+Copilot: Read skill `python-fact-grounded-coding`
+Completed with input: {"skill":"python-fact-grounded-coding"}
+
+I’ll inspect both script versions and check the available Python diagnostics/import tools before deciding how to replace the curses presentation.
+
+Read
+Completed with input: {
+  "path": "/home/stuart/VSCode projects/Python/20261124_JSON_manifest_tool/20261124_JSON_manifest_form_v2.py"
+}
+
+Read
+Completed with input: {
+  "path": "/home/stuart/VSCode projects/Python/20261124_JSON_manifest_tool/20261124_JSON_manifest_form_v1.py"
+}
+
+Search Tools
+
+pylanceLSP
+Completed with input: {
+  "method": "textDocument/diagnostic",
+  "params": {
+    "textDocument": {
+      "uri": "file:///home/stuart/VSCode%20projects/Python/20261124_JSON_manifest_tool/20261124_JSON_manifest_form_v2.py"
+    }
+  },
+  "workspaceRoot": "/home/stuart/VSCode projects"
+}
+
+pylanceImports
+Completed with input: {
+  "workspaceRoot": "/home/stuart/VSCode projects"
+}
+
+"pylanceInstalledTopLevelModules" failed
+Completed with input: {
+  "workspaceRoot": "/home/stuart/VSCode projects"
+}
+Tool execution failed: MCP server 'pylance mcp server': Python path is not set in the workspace configuration.
+
+Find files matching `**/*`
+
+The current script previews every non-manifest file as ASCII and uses curses throughout. I’m replacing that interface with a Tkinter window, filtering the folder to supported image, video, and document extensions, and adding native text previews plus optional video/PDF thumbnail rendering.
+
+Edit
+
+Edit
+
+pylanceLSP
+Completed with input: {
+  "method": "textDocument/diagnostic",
+  "params": {
+    "textDocument": {
+      "uri": "file:///home/stuart/VSCode%20projects/Python/20261124_JSON_manifest_tool/20261124_JSON_manifest_form_v2.py"
+    }
+  },
+  "workspaceRoot": "/home/stuart/VSCode projects"
+}
+
+pylanceImports
+Completed with input: {
+  "workspaceRoot": "/home/stuart/VSCode projects"
+}
+
+Search Tools
+
+Edit
+
+pylanceLSP
+Completed with input: {
+  "method": "textDocument/diagnostic",
+  "params": {
+    "textDocument": {
+      "uri": "file:///home/stuart/VSCode%20projects/Python/20261124_JSON_manifest_tool/20261124_JSON_manifest_form_v2.py"
+    }
+  },
+  "workspaceRoot": "/home/stuart/VSCode projects"
+}
+
+pylanceFileSyntaxErrors
+Completed with input: {
+  "fileUri": "file:///home/stuart/VSCode%20projects/Python/20261124_JSON_manifest_tool/20261124_JSON_manifest_form_v2.py",
+  "workspaceRoot": "/home/stuart/VSCode projects"
+}
+
+"pylanceRunCodeSnippet" failed
+Completed with input: {
+  "workingDirectory": "/home/stuart/VSCode projects/Python/20261124_JSON_manifest_tool",
+  "workspaceRoot": "/home/stuart/VSCode projects",
+  "codeSnippet": "import importlib.util\nimport tempfile\nfrom pathlib import Path\n\nsource = Path('/home/stuart/VSCode projects/Python/20261124_JSON_manifest_tool/20261124_JSON_manifest_form_v2.py')\nspec = importlib.util.spec_from_file_location('manifest_form', source)\nmodule = importlib.util.module_from_spec(spec)\nspec.loader.exec_module(module)\nwith tempfile.TemporaryDirectory() as temp_dir:\n    folder = Path(temp_dir)\n    for name in ('photo.JPG', 'clip.MP4', 'notes.txt', 'report.pdf', 'data.json', 'script.py', 'archive.zip', 'sample_manifest.json'):\n        (folder / name).touch()\n    (folder / 'nested').mkdir()\n    found = [path.name for path in module.file_list(folder)]\n    expected = ['clip.MP4', 'data.json', 'notes.txt', 'photo.JPG', 'report.pdf']\n    assert found == expected, (found, expected)\nprint(found)"
+}
+Tool execution failed: MCP server 'pylance mcp server': Python path is not set in the workspace configuration. Provide `pythonPath` or select an interpreter for the workspace.
+
+Ran terminal command: python3 -m py_compile '/home/stuart/VSCode projects/Python/20261124_JSON_manifest_tool/20261124_JSON_manifest_form_v2.py' && python3 - <<'PY'
+import importlib.util
+import tempfile
+from pathlib import Path
+
+source = Path('/home/stuart/VSCode projects/Python/20261124_JSON_manifest_tool/20261124_JSON_manifest_form_v2.py')
+spec = importlib.util.spec_from_file_location('manifest_form', source)
+module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+with tempfile.TemporaryDirectory() as temp_dir:
+    folder = Path(temp_dir)
+    for name in ('photo.JPG', 'clip.MP4', 'notes.txt', 'report.pdf', 'data.json', 'script.py', 'archive.zip', 'sample_manifest.json'):
+        (folder / name).touch()
+    (folder / 'nested').mkdir()
+    found = [path.name for path in module.file_list(folder)]
+    expected = ['clip.MP4', 'data.json', 'notes.txt', 'photo.JPG', 'report.pdf']
+    assert found == expected, (found, expected)
+print('Filtered files:', found)
+PY
+
+Find files matching `**/__pycache__/*`
+
+Edit
+
+pylanceLSP
+Completed with input: {
+  "method": "textDocument/diagnostic",
+  "params": {
+    "textDocument": {
+      "uri": "file:///home/stuart/VSCode%20projects/Python/20261124_JSON_manifest_tool/20261124_JSON_manifest_form_v2.py"
+    }
+  },
+  "workspaceRoot": "/home/stuart/VSCode projects"
+}
+
+pylanceFileSyntaxErrors
+Completed with input: {
+  "fileUri": "file:///home/stuart/VSCode%20projects/Python/20261124_JSON_manifest_tool/20261124_JSON_manifest_form_v2.py",
+  "workspaceRoot": "/home/stuart/VSCode projects"
+}
+
+Ran terminal command: python3 -B - <<'PY'
+import importlib.util
+import tempfile
+from pathlib import Path
+
+source = Path('/home/stuart/VSCode projects/Python/20261124_JSON_manifest_tool/20261124_JSON_manifest_form_v2.py')
+spec = importlib.util.spec_from_file_location('manifest_form', source)
+module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+with tempfile.TemporaryDirectory() as temp_dir:
+    folder = Path(temp_dir)
+    for name in ('photo.JPG', 'clip.MP4', 'notes.txt', 'report.pdf', 'data.json', 'script.py', 'archive.zip', 'sample_manifest.json'):
+        (folder / name).touch()
+    (folder / 'nested').mkdir()
+    found = [path.name for path in module.file_list(folder)]
+    expected = ['clip.MP4', 'data.json', 'notes.txt', 'photo.JPG', 'report.pdf']
+    assert found == expected, (found, expected)
+print('Filtered files:', found)
+PY
+rm -f '/home/stuart/VSCode projects/Python/20261124_JSON_manifest_tool/__pycache__/20261124_JSON_manifest_form_v2.cpython-314.pyc'
+rmdir '/home/stuart/VSCode projects/Python/20261124_JSON_manifest_tool/__pycache__' 2>/dev/null || true
+
+Replaced curses with a Tkinter desktop form in `20261124_JSON_manifest_form_v2.py`. The file list now filters to supported image, video, text, and PDF extensions; previews show images, text, and—when optional libraries are installed—video frames and PDF pages. The form still saves JSON manifests.
+
+Video previews require OpenCV; PDF previews require PyMuPDF. The UI displays installation guidance if either is missing.
+
+Validation passed: no Pylance diagnostics or syntax errors, and a focused test confirmed unsupported files and manifest sidecars are excluded.
+
+User: Amend the data entry to be as follows. The fields should be as follows:
+
+Filename: autopopulated from target folder
+format: autopopulated
+If video: start timestamp
+If video: end timestamp
+Title: string
+Created: date/time (autopopulate from file)
+Modified: date/time
+Captured: current date/time
+Source: string
+Class: string
+Short description: string
+Long description: string
+Provenance: string
+Confidence: integer
+Verified: Boolean (default False)
+Verified by: string
+Date verified: date/time
+
+
+
+Copilot: I’ll update the manifest schema and form controls, keeping file-derived values automatic and making the video timestamps conditional on video files.
+
+Read
+Completed with input: {
+  "path": "/home/stuart/VSCode projects/Python/20261124_JSON_manifest_tool/20261124_JSON_manifest_form_v2.py"
+}
+
+Edit
+
+Edit
+
+Edit
+
+Edit
+
+Edit
+
+The form now has the requested schema, including readonly file-derived metadata, video-only timestamp inputs, and typed confidence/verification values. I’m checking diagnostics and saved JSON types now.
+
+Read , lines 1 to 220
+Completed with input: {
+  "path": "/home/stuart/VSCode projects/Python/20261124_JSON_manifest_tool/20261124_JSON_manifest_form_v2.py",
+  "view_range": [
+    1,
+    220
+  ]
+}
+
+Read , lines 220 to 440
+Completed with input: {
+  "path": "/home/stuart/VSCode projects/Python/20261124_JSON_manifest_tool/20261124_JSON_manifest_form_v2.py",
+  "view_range": [
+    220,
+    440
+  ]
+}
+
+"Invoking canvas action" failed
+Completed with input: {"instanceId":"not-used","actionName":"not-used","input":{}}
+Tool execution failed: Request session.canvas.action.invoke failed with message: Canvas instance "not-used" is not open. No canvases are currently open — call open_canvas first (and remember instanceId is the caller-chosen panel handle, not the canvasId).
+
+Edit
+
+"Invoking canvas action" failed
+Completed with input: {"instanceId":"not-used","actionName":"not-used","input":{}}
+Tool execution failed: Request session.canvas.action.invoke failed with message: Canvas instance "not-used" is not open. No canvases are currently open — call open_canvas first (and remember instanceId is the caller-chosen panel handle, not the canvasId).
+
+Search code for `n/a`
+
+"Invoking canvas action" failed
+Completed with input: {"instanceId":"n/a","actionName":"n/a","input":{}}
+Tool execution failed: Request session.canvas.action.invoke failed with message: Canvas instance "n/a" is not open. No canvases are currently open — call open_canvas first (and remember instanceId is the caller-chosen panel handle, not the canvasId).
+
+Search code for `review source`
+
+"Invoking canvas action" failed
+Completed with input: {"instanceId":"not-used","actionName":"not-used","input":{}}
+Tool execution failed: Request session.canvas.action.invoke failed with message: Canvas instance "not-used" is not open. No canvases are currently open — call open_canvas first (and remember instanceId is the caller-chosen panel handle, not the canvasId).
+
+Search code for `review source`
+
+"Invoking canvas action" failed
+Completed with input: {"instanceId":"dummy","actionName":"dummy","input":{}}
+Tool execution failed: Request session.canvas.action.invoke failed with message: Canvas instance "dummy" is not open. No canvases are currently open — call open_canvas first (and remember instanceId is the caller-chosen panel handle, not the canvasId).
+
+Search code for `review source`
+
+Ran terminal command: python3 -B - <<'PY'
+import importlib.util
+import json
+import tempfile
+from pathlib import Path
+
+source = Path('/home/stuart/VSCode projects/Python/20261124_JSON_manifest_tool/20261124_JSON_manifest_form_v2.py')
+spec = importlib.util.spec_from_file_location('manifest_form', source)
+module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+with tempfile.TemporaryDirectory() as temp_dir:
+    folder = Path(temp_dir)
+    image = folder / 'photo.JPG'
+    video = folder / 'clip.MP4'
+    image.touch()
+    video.touch()
+    (folder / 'unknown.bin').touch()
+    image_values = module.load_values(image)
+    video_values = module.load_values(video)
+    assert list(image_values) == [name for name in module.FIELD_ORDER if name not in module.VIDEO_FIELDS]
+    assert list(video_values) == list(module.FIELD_ORDER)
+    assert image_values['Filename'] == 'photo.JPG' and image_values['Format'] == 'JPG'
+    assert image_values['Confidence'] == 0 and image_values['Verified'] is False
+    assert 'Start timestamp' not in image_values
+    assert video_values['Start timestamp'] == '' and video_values['End timestamp'] == ''
+    captured = video_values['Captured']
+    video_values.update({'Confidence': 87, 'Verified': True, 'Title': 'A test', 'Start timestamp': '00:00:02'})
+    module.save_current(video, video_values)
+    saved = json.loads(module.manifest_path(video).read_text(encoding='utf-8'))
+    assert saved['fields']['Confidence'] == 87 and isinstance(saved['fields']['Confidence'], int)
+    assert saved['fields']['Verified'] is True and isinstance(saved['fields']['Verified'], bool)
+    assert module.load_values(video)['Captured'] == captured
+    assert [path.name for path in module.file_list(folder)] == ['clip.MP4', 'photo.JPG']
+print('Schema and persistence checks passed.')
+PY
+
+"Invoking canvas action" failed
+Completed with input: {"instanceId":"dummy","actionName":"dummy","input":{}}
+Tool execution failed: Request session.canvas.action.invoke failed with message: Canvas instance "dummy" is not open. No canvases are currently open — call open_canvas first (and remember instanceId is the caller-chosen panel handle, not the canvasId).
+
+Search code for `review source`
+
+Search for `^`
+
+"Invoking canvas action" failed
+Completed with input: {"instanceId":"dummy","actionName":"dummy","input":{}}
+Tool execution failed: Request session.canvas.action.invoke failed with message: Canvas instance "dummy" is not open. No canvases are currently open — call open_canvas first (and remember instanceId is the caller-chosen panel handle, not the canvasId).
+
+Search code for `review source`
+
+"Invoking canvas action" failed
+Completed with input: {"instanceId":"dummy","actionName":"dummy","input":{}}
+Tool execution failed: Request session.canvas.action.invoke failed with message: Canvas instance "dummy" is not open. No canvases are currently open — call open_canvas first (and remember instanceId is the caller-chosen panel handle, not the canvasId).
+
+Search code for `review source`
+
+Ran terminal command: python3 -B - <<'PY'
+import ast
+from pathlib import Path
+path = Path('/home/stuart/VSCode projects/Python/20261124_JSON_manifest_tool/20261124_JSON_manifest_form_v2.py')
+ast.parse(path.read_text(encoding='utf-8'), filename=str(path))
+print('Python syntax check passed.')
+PY
+
+Updated the form in `20261124_JSON_manifest_form_v2.py` with the requested fields. Filename, format, created, modified, and captured are populated automatically; start/end timestamps appear only for videos. Confidence saves as an integer, and Verified defaults to `false`.
+
+Created time uses the filesystem’s birth time when available; otherwise the form shows “Unavailable” and saves `null`. Captured time is set when the file is selected and retained in its manifest.
+
+Syntax and focused checks of field order, video-only fields, and JSON persistence passed.
+
+User: Amend the file so that the left hand box shows all the files in the target folder, with a green tick to show if there is an associated manifest file. Add in "Next" and "Previous" buttons to allow for stepping through the file list, as well as allowing for clicking/doubleclicking on the files in that left-hand window
+
+Copilot: Read
+Completed with input: {
+  "path": "/home/stuart/VSCode projects/Python/20261124_JSON_manifest_tool/20261124_JSON_manifest_form_v3.py"
+}
+
+Read
+Completed with input: {
+  "path": "/home/stuart/VSCode projects/Python/20261124_JSON_manifest_tool/20261124_JSON_manifest_form_v2.py"
+}
+
+I’ll change the sidebar to list every regular source file, mark existing sidecar manifests with a green check, and add Previous/Next navigation while retaining single- and double-click selection.
+
+Edit
+
+Edit
+
+Ran terminal command: python3 -B - <<'PY'
+import ast
+import importlib.util
+import tempfile
+from pathlib import Path
+
+source = Path('/home/stuart/VSCode projects/Python/20261124_JSON_manifest_tool/20261124_JSON_manifest_form_v3.py')
+ast.parse(source.read_text(encoding='utf-8'), filename=str(source))
+spec = importlib.util.spec_from_file_location('manifest_form_v3', source)
+module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+with tempfile.TemporaryDirectory() as temp_dir:
+    folder = Path(temp_dir)
+    for name in ('photo.png', 'notes.txt', 'archive.bin', 'old_manifest.json'):
+        (folder / name).touch()
+    (folder / 'subfolder').mkdir()
+    expected = ['archive.bin', 'notes.txt', 'photo.png']
+    actual = [path.name for path in module.file_list(folder)]
+    assert actual == expected, (actual, expected)
+    assert module.manifest_path(folder / 'archive.bin').name == 'archive_manifest.json'
+    (folder / 'archive_manifest.json').touch()
+    assert module.manifest_path(folder / 'archive.bin').is_file()
+    assert [path.name for path in module.file_list(folder)] == expected
+print('Syntax, all-file listing, and manifest-sidecar checks passed.')
+PY
+
+Search for `file_tree|_move_selection|manifest_exists`
+
+Ran terminal command: python3 -B - <<'PY'
+import tkinter as tk
+from tkinter import ttk
+
+root = tk.Tk()
+tree = ttk.Treeview(root, columns=('manifest', 'filename'), show='headings', selectmode='browse')
+tree.tag_configure('manifest_exists', foreground='#168000')
+tree.insert('', tk.END, iid='0', values=('✓', 'item'), tags=('manifest_exists',))
+assert tree.item('0', 'values') == ('✓', 'item')
+print('Treeview status rendering setup passed.')
+root.destroy()
+PY
+
+Ran terminal command: python3 -B - <<'PY'
+import importlib.util
+import tempfile
+import tkinter as tk
+from pathlib import Path
+from types import SimpleNamespace
+
+source = Path('/home/stuart/VSCode projects/Python/20261124_JSON_manifest_tool/20261124_JSON_manifest_form_v3.py')
+spec = importlib.util.spec_from_file_location('manifest_form_v3', source)
+module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+with tempfile.TemporaryDirectory() as temp_dir:
+    folder = Path(temp_dir)
+    (folder / 'alpha.txt').write_text('alpha', encoding='utf-8')
+    (folder / 'beta.bin').write_bytes(b'\x00')
+    (folder / 'beta_manifest.json').write_text('{}', encoding='utf-8')
+    root = tk.Tk()
+    root.withdraw()
+    form = module.ManifestForm(root, folder, module.file_list(folder))
+    items = form.file_tree.get_children()
+    assert len(items) == 2
+    assert form.file_tree.item(items[0], 'values') == ('', 'alpha.txt')
+    assert form.file_tree.item(items[1], 'values') == ('✓', 'beta.bin')
+    assert form.next_button.instate(('!disabled',))
+    form._move_selection(1)
+    assert form.current_path.name == 'beta.bin'
+    assert not form.next_button.instate(('!disabled',))
+    form._move_selection(-1)
+    assert form.current_path.name == 'alpha.txt'
+    row = form.file_tree.bbox('0')
+    form._on_file_double_click(SimpleNamespace(y=row[1] + 1))
+    assert form.current_path.name == 'alpha.txt'
+    root.destroy()
+print('GUI list, green manifest tick, click selection, and navigation checks passed.')
+PY
+
+Read , lines 120 to 310
+Completed with input: {
+  "path": "/home/stuart/VSCode projects/Python/20261124_JSON_manifest_tool/20261124_JSON_manifest_form_v3.py",
+  "view_range": [
+    120,
+    310
+  ]
+}
+
+Read , lines 430 to 470
+Completed with input: {
+  "path": "/home/stuart/VSCode projects/Python/20261124_JSON_manifest_tool/20261124_JSON_manifest_form_v3.py",
+  "view_range": [
+    430,
+    470
+  ]
+}
+
+Edit
+
+Ran terminal command: python3 -B - <<'PY'
+import ast
+import importlib.util
+import tempfile
+import tkinter as tk
+from pathlib import Path
+from types import SimpleNamespace
+
+source = Path('/home/stuart/VSCode projects/Python/20261124_JSON_manifest_tool/20261124_JSON_manifest_form_v3.py')
+ast.parse(source.read_text(encoding='utf-8'), filename=str(source))
+spec = importlib.util.spec_from_file_location('manifest_form_v3', source)
+module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+with tempfile.TemporaryDirectory() as temp_dir:
+    folder = Path(temp_dir)
+    for name in ('alpha.txt', 'beta.bin', 'gamma.pdf'):
+        (folder / name).touch()
+    (folder / 'beta_manifest.json').write_text('{}', encoding='utf-8')
+    root = tk.Tk()
+    root.withdraw()
+    form = module.ManifestForm(root, folder, module.file_list(folder))
+    rows = form.file_tree.get_children()
+    assert len(rows) == 3
+    assert form.file_tree.item(rows[0], 'values') == ('', 'alpha.txt')
+    assert form.file_tree.item(rows[1], 'values') == ('✓', 'beta.bin')
+    form._on_file_double_click(SimpleNamespace(y=form.file_tree.bbox('1')[1] + 1))
+    assert form.current_path.name == 'beta.bin'
+    form._move_selection(1)
+    assert form.current_path.name == 'gamma.pdf'
+    assert not form.next_button.instate(('!disabled',))
+    form._move_selection(-1)
+    assert form.current_path.name == 'beta.bin'
+    root.destroy()
+print('Syntax, full listing, manifest tick, double-click, and navigation checks passed.')
+PY
+Tool execution failed with exit code 1
+
+The first widget check hit a headless geometry issue when simulating a double-click on a hidden window. I’m rerunning it with the test window mapped so the row coordinates are available.
+
+Ran terminal command: python3 -B - <<'PY'
+import ast
+import importlib.util
+import tempfile
+import tkinter as tk
+from pathlib import Path
+from types import SimpleNamespace
+
+source = Path('/home/stuart/VSCode projects/Python/20261124_JSON_manifest_tool/20261124_JSON_manifest_form_v3.py')
+ast.parse(source.read_text(encoding='utf-8'), filename=str(source))
+spec = importlib.util.spec_from_file_location('manifest_form_v3', source)
+module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+with tempfile.TemporaryDirectory() as temp_dir:
+    folder = Path(temp_dir)
+    for name in ('alpha.txt', 'beta.bin', 'gamma.pdf'):
+        (folder / name).touch()
+    (folder / 'beta_manifest.json').write_text('{}', encoding='utf-8')
+    root = tk.Tk()
+    form = module.ManifestForm(root, folder, module.file_list(folder))
+    root.update_idletasks()
+    rows = form.file_tree.get_children()
+    assert len(rows) == 3
+    assert form.file_tree.item(rows[0], 'values') == ('', 'alpha.txt')
+    assert form.file_tree.item(rows[1], 'values') == ('✓', 'beta.bin')
+    form._on_file_double_click(SimpleNamespace(y=form.file_tree.bbox('1')[1] + 1))
+    assert form.current_path.name == 'beta.bin'
+    form._move_selection(1)
+    assert form.current_path.name == 'gamma.pdf'
+    assert not form.next_button.instate(('!disabled',))
+    form._move_selection(-1)
+    assert form.current_path.name == 'beta.bin'
+    root.destroy()
+print('Syntax, full listing, manifest tick, double-click, and navigation checks passed.')
+PY
+
+Ran terminal command: python3 -B - <<'PY'
+import importlib.util
+import tempfile
+import tkinter as tk
+from pathlib import Path
+from types import SimpleNamespace
+
+source = Path('/home/stuart/VSCode projects/Python/20261124_JSON_manifest_tool/20261124_JSON_manifest_form_v3.py')
+spec = importlib.util.spec_from_file_location('manifest_form_v3', source)
+module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+with tempfile.TemporaryDirectory() as temp_dir:
+    folder = Path(temp_dir)
+    for name in ('alpha.txt', 'beta.bin', 'gamma.pdf'):
+        (folder / name).touch()
+    root = tk.Tk()
+    form = module.ManifestForm(root, folder, module.file_list(folder))
+    root.update()
+    form.file_tree.selection_set('2')
+    root.update()
+    assert form.current_path.name == 'gamma.pdf'
+    form._on_file_double_click(SimpleNamespace(y=form.file_tree.bbox('1')[1] + 1))
+    assert form.current_path.name == 'beta.bin'
+    form._move_selection(-1)
+    assert form.current_path.name == 'alpha.txt'
+    root.destroy()
+print('Single-click, double-click, and Previous/Next selection checks passed.')
+PY
+
+Updated `20261124_JSON_manifest_form_v3.py` so the sidebar lists all regular source files, including unsupported preview types. Existing `*_manifest.json` sidecars are omitted from the list; files with an associated sidecar show a green check.
+
+Added Previous/Next buttons and single- and double-click selection. Navigation disables at the ends of the list. Syntax and Tkinter checks for listing, manifest indicators, selection, and navigation passed.
+
+User: How much has this cost to generate?
+
+Copilot: session_store_sql
+Completed with input: {
+  "description": "Find session generation cost",
+  "query": "SELECT s.id, s.summary, s.created_at, u.usage_model, u.api_call_count, u.input_tokens, u.output_tokens, u.cost FROM sessions s JOIN session_usage u ON u.session_id = s.id WHERE s.created_at >= now() - INTERVAL '1 day' AND s.cwd = '/home/stuart/VSCode projects' ORDER BY s.created_at DESC LIMIT 10"
+}
+
+session_store_sql
+Completed with input: {
+  "description": "Find session generation cost",
+  "query": "SELECT s.id, s.summary, s.created_at, u.usage_model, u.api_call_count, u.input_tokens, u.output_tokens, u.cost FROM sessions s JOIN session_usage u ON u.session_id = s.id WHERE s.created_at >= now() - INTERVAL '1 day' AND s.cwd = '/home/stuart/VSCode projects' ORDER BY s.created_at DESC LIMIT 10",
+  "source": "cloud"
+}
+
+session_store_sql
+Completed with input: {
+  "description": "Find local session record",
+  "query": "SELECT id, summary, created_at, updated_at, cwd FROM sessions WHERE substr(created_at, 1, 10) >= date('now', '-1 day') AND cwd = '/home/stuart/VSCode projects' ORDER BY created_at DESC LIMIT 10",
+  "source": "local"
+}
+
+session_store_sql
+Completed with input: {
+  "description": "Inspect local usage schema",
+  "query": "SELECT name, sql FROM sqlite_master WHERE type = 'table' AND name = 'assistant_usage_events'",
+  "source": "local"
+}
+
+session_store_sql
+Completed with input: {
+  "description": "Aggregate generation usage",
+  "query": "SELECT model, copilot_usage_model, COUNT(*) AS requests, SUM(input_tokens) AS input_tokens, SUM(output_tokens) AS output_tokens, SUM(cache_read_tokens) AS cache_read_tokens, SUM(cache_write_tokens) AS cache_write_tokens, SUM(total_nano_aiu) AS total_nano_aiu, MAX(request_multiplier) AS request_multiplier FROM assistant_usage_events WHERE session_id = '213862f9-9bd4-47da-910e-e0b324aa12c1' GROUP BY model, copilot_usage_model",
+  "source": "local"
+}
