@@ -8,3 +8,7 @@ so that this could then provide a framework/structure for, say, fine-tuning of a
 This then could (potentially) form a virtuous circle, where the ontology used to validate/catalogue further files
 and/or to be modified and evolve in response to new files being compared using and assessed against the developed
 ontology or knowledge graph
+
+The code here has been generated using github copilot, with only minimal human input
+
+No warranty or fitness for any given purpose should be inferred or assumed
